@@ -1,0 +1,6 @@
+.env
+logs
+node_modules
+npm-debug.log*
+.git
+.gitignore

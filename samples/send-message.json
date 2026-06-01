@@ -1,0 +1,6 @@
+{
+  "chatId": "123456789",
+  "text": "Hello from the Telegram API prototype service",
+  "disableLinkPreview": false,
+  "disableNotification": false
+}

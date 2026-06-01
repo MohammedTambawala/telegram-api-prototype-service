@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Telegram API Prototype</title>
+    <link rel="stylesheet" href="/public/app.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Phase 4 Prototype</p>
+          <h1>Telegram Bot API Service</h1>
+        </div>
+        <div class="status" id="status">Checking...</div>
+      </section>
+
+      <section class="grid">
+        <form class="panel" id="sendForm">
+          <div class="panelHeader">
+            <h2>Send Message</h2>
+          </div>
+
+          <label>
+            Chat ID or @username
+            <input id="chatId" name="chatId" placeholder="123456789 or @channelusername" autocomplete="off" required>
+          </label>
+
+          <label>
+            Message
+            <textarea id="text" name="text" rows="5" placeholder="Hello from the Telegram prototype service"></textarea>
+          </label>
+
+          <label class="toggle">
+            <input id="disableLinkPreview" type="checkbox">
+            Disable link preview
+          </label>
+
+          <label class="toggle">
+            <input id="disableNotification" type="checkbox">
+            Send silently
+          </label>
+
+          <button type="submit">Send</button>
+          <pre id="sendResult" class="result">{}</pre>
+        </form>
+
+        <section class="panel">
+          <div class="panelHeader">
+            <h2>Webhook Setup</h2>
+            <button type="button" id="checkBot">Check Bot</button>
+          </div>
+
+          <label>
+            Public base URL
+            <input id="publicUrl" placeholder="https://your-ngrok-or-deploy-url.example" autocomplete="off">
+          </label>
+
+          <label class="toggle">
+            <input id="dropPendingUpdates" type="checkbox">
+            Drop old pending updates
+          </label>
+
+          <div class="actions left">
+            <button type="button" id="setWebhook">Set Webhook</button>
+            <button type="button" id="webhookInfo">Status</button>
+            <button type="button" id="deleteWebhook">Delete</button>
+          </div>
+          <pre id="webhookResult" class="result">{}</pre>
+        </section>
+
+        <section class="panel eventsPanel">
+          <div class="panelHeader">
+            <h2>Incoming Updates</h2>
+            <div class="actions">
+              <button type="button" id="refreshEvents">Refresh</button>
+              <button type="button" id="clearEvents">Clear</button>
+            </div>
+          </div>
+          <div id="events" class="events"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/public/app.js"></script>
+  </body>
+</html>

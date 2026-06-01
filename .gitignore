@@ -1,0 +1,5 @@
+.env
+.gitconfig-local-ignore
+logs/
+node_modules/
+npm-debug.log*
